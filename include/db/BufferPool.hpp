@@ -9,15 +9,19 @@
 namespace db {
     constexpr size_t DEFAULT_NUM_PAGES = 50;
 
-/**
- * @brief Represents a buffer pool for database pages.
- * @details The BufferPool class is responsible for managing the database pages in memory.
- * It provides functions to get a page, mark a page as dirty, and check the status of pages.
- * The class also supports flushing pages to disk and discarding pages from the buffer pool.
- * @note A BufferPool owns the Page objects that are stored in it.
- */
+    /**
+     * @brief Represents a buffer pool for database pages.
+     * @details The BufferPool class is responsible for managing the database pages in memory.
+     * It provides functions to get a page, mark a page as dirty, and check the status of pages.
+     * The class also supports flushing pages to disk and discarding pages from the buffer pool.
+     * @note A BufferPool owns the Page objects that are stored in it.
+     */
     class BufferPool {
-        // TODO pa0: add private members
+        std::array<Page, DEFAULT_NUM_PAGES> pages{};
+        std::unordered_map<const PageId, size_t> page_map;
+        std::list<PageId> lru_list;
+        std::vector<PageId> dirty_pages;
+        std::vector<size_t> available_slots;
 
     public:
         /**

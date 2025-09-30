@@ -13,7 +13,7 @@
  */
 namespace db {
     class Database {
-        // TODO pa0: add private members
+        std::unordered_map<std::string, std::unique_ptr<DbFile> > files;
 
         BufferPool bufferPool;
 
@@ -63,9 +63,9 @@ namespace db {
         DbFile &get(const std::string &name) const;
     };
 
-/**
- * @brief Returns the singleton instance of the Database.
- * @return The Database object.
- */
+    /**
+     * @brief Returns the singleton instance of the Database.
+     * @return The Database object.
+     */
     Database &getDatabase();
 } // namespace db
