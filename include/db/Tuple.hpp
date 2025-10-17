@@ -21,7 +21,11 @@ namespace db {
     };
 
     class TupleDesc {
-        // TODO pa1: add private members
+        std::vector<type_t> types_;
+        std::vector<size_t> offsets_;
+        std::vector<std::string> names_;
+        std::unordered_map<std::string, size_t> name_to_index;
+        size_t tuple_length_ = 0;
 
     public:
         TupleDesc() = default;
